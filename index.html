@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balloonnie</title>
+  <meta name="description" content="Balloonnie is a cozy balloon popping game for Android.">
+  <style>
+    :root {
+      color-scheme: light;
+      --sky: #9fe6ff;
+      --sun: #fff1a8;
+      --ink: #39245f;
+      --button: #ff7f73;
+      --button-shadow: #bf4d55;
+      --card: rgba(255, 255, 255, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 18%, var(--sun) 0 9rem, transparent 9.1rem),
+        linear-gradient(180deg, var(--sky) 0%, #d8f7ff 54%, #fff7cc 100%);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      width: min(90vw, 34rem);
+      padding: 3rem 2rem;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 2rem;
+      background: var(--card);
+      box-shadow: 0 2rem 5rem rgba(76, 83, 140, 0.22);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 14vw, 6rem);
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+    }
+
+    p {
+      margin: 1.25rem auto 0;
+      max-width: 24rem;
+      font-size: 1.2rem;
+      line-height: 1.45;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 1rem 1.45rem;
+      border-radius: 999px;
+      background: var(--button);
+      box-shadow: 0 0.45rem 0 var(--button-shadow);
+      color: white;
+      font: 700 1rem/1.1 Verdana, sans-serif;
+      text-decoration: none;
+      transform: translateY(0);
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      transform: translateY(0.15rem);
+      box-shadow: 0 0.3rem 0 var(--button-shadow);
+    }
+
+    .balloon {
+      position: fixed;
+      width: 5rem;
+      aspect-ratio: 0.72;
+      border-radius: 50% 50% 48% 48%;
+      background: linear-gradient(135deg, #ff9a8d, #f94f73);
+      opacity: 0.5;
+      transform: rotate(-7deg);
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 96%;
+      width: 1px;
+      height: 7rem;
+      background: rgba(57, 36, 95, 0.25);
+    }
+
+    .balloon.one {
+      left: 9vw;
+      bottom: 10vh;
+    }
+
+    .balloon.two {
+      right: 10vw;
+      top: 12vh;
+      width: 4rem;
+      background: linear-gradient(135deg, #88e7ff, #5c7cff);
+      transform: rotate(9deg);
+    }
+  </style>
+</head>
+<body>
+  <span class="balloon one" aria-hidden="true"></span>
+  <span class="balloon two" aria-hidden="true"></span>
+  <main>
+    <h1>Balloonnie</h1>
+    <p>A cozy Android balloon popping game with quick runs, soft skies, and playful rewards.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.balloonnie">Open on Google Play</a>
+  </main>
+</body>
+</html>
